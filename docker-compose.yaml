@@ -32,8 +32,8 @@ services:
       - POSTGRES_USER=${POSTGRES_USER}
     networks:
       uzinfocom_reports_network:
-    ports:
-      - ${POSTGRES_PORT}:${POSTGRES_PORT}
+#    ports:
+#      - ${POSTGRES_PORT}:${POSTGRES_PORT}
     logging:
       driver: "json-file"
       options:

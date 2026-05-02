@@ -1,0 +1,24 @@
+[tool.poetry]
+name = "uzinfocom_reports"
+version = "0.1.0"
+description = ""
+authors = ["derijablya <dulugov@gmail.com>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = ">=3.11"
+django = "^5.2.1"
+pytz = "^2025.2"
+python-dotenv = "^1.1.0"
+psycopg2-binary = "^2.9.10"
+requests = "^2.32.3"
+uvicorn = "^0.34.3"
+django-grappelli = "^4.0.2"
+djangorestframework = "^3.16.1"
+gspread = "^6.2.1"
+pandas = "^3.0.2"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

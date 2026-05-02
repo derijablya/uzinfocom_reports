@@ -1,0 +1,49 @@
+services:
+  uzinfocom_reports_app:
+    volumes:
+      - ./media:/app/media
+    container_name: uzinfocom_reports_app
+    restart: unless-stopped
+    build: ./
+    command: sh -c "python manage.py collectstatic --noinpu && python manage.py migrate && uvicorn uzinfocom_reports.asgi:application --host 0.0.0.0 --port ${API_PORT}"
+      - ./:/usr/src/app/
+    ports:
+      - ${API_PORT}:${API_PORT}
+    networks:
+      uzinfocom_reports_network:
+    depends_on:
+      - uzinfocom_reports_db
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "250m"
+        max-file: "4"
+
+
+  uzinfocom_reports_db:
+    container_name: uzinfocom_reports_db
+    image: "postgres:16"
+    volumes:
+      - ./.docker:/var/lib/postgresql/data
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DATABASES=${POSTGRES_NAME}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - POSTGRES_USER=${POSTGRES_USER}
+    networks:
+      uzinfocom_reports_network:
+    ports:
+      - ${POSTGRES_PORT}:${POSTGRES_PORT}
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "250m"
+        max-file: "4"
+
+
+
+networks:
+  uzinfocom_reports_network:
+    name: uzinfocom_reports_network
+    driver: bridge
+
